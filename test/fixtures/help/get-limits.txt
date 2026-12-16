@@ -1,0 +1,18 @@
+getclean get-limits [flags]
+
+Returns the account's balance, the price of each unit that a call is charged in, the spending limit of one call, the rate limit and each size limit, at no charge.
+
+`prices` has the price of each unit, such as `contents` for one fetch, `document_pages` for one page of a document and `model_steps` for one model step. `caps.call_cap` is the spending limit of one call if `--max-cost` is not sent. `exits` lists the countries that `--subject-country` takes. No command estimates its cost before it runs: `--max-cost` on a command is the protection.
+
+Examples:
+  getclean get-limits
+
+Flags of the command line:
+  --json
+      Prints the whole response as JSON on standard output, as the API returned it. Each member that this text names is in it.
+  --traceparent VALUE
+      A trace context for this call, for your own tracing. It is sent to no source.
+  --help
+      Prints this text.
+
+Exit codes: 0. `getclean help exit-codes` lists all.

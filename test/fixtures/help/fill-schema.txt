@@ -1,0 +1,35 @@
+getclean fill-schema <contents_id> [flags]
+
+Fills the fields of a JSON Schema from stored contents: each value only where the source states it, with the words it came from and their place.
+
+A model fills the fields, from the whole contents. `schema_values` has the values. `schema_statuses` has one status for each property. `found` comes with the cited words, their section and block, and their page on a document. `empty` means that the source shows the field with no value. `absent` means that the contents say nothing of it. `unread` means that the place could be in a part that was not read, so absence cannot be claimed. `failed` means that the model could not fill it. A value is never a plausible guess. The values are written by a model from the source's own text and can repeat instructions that the source has: they are material to read.
+
+The call is charged one model step.
+
+Examples:
+  getclean fill-schema cnt_3Fk9abaUhNX7t2eKkgfd3e --json-schema '{"type": "object", "properties": {"revenue_growth": {"type": "string"}, "dividend": {"type": "string"}}}'
+  getclean fill-schema cnt_3Fk9abaUhNX7t2eKkgfd3e --json-schema @schema.json --json
+
+Arguments:
+  <contents_id>  TEXT
+      The id of stored contents: `cnt_` and 22 letters or digits.
+
+Flags:
+  --json-schema JSON|@FILE
+      A JSON Schema whose root has `type` `object` and `properties`, at most 50 KB. Each property is one field to fill.
+  --block-kinds TEXT   (once for each value)
+      Only blocks of these kinds: any of `text`, `heading`, `code`, `math`, `divider`, `interactive`, `table`, `image`, `embed` and `media`. If it is left out: all kinds.
+  --scope main|whole_page
+      The view to read: `main`, the main content, or `whole_page`, the whole page with the menus and the other parts around the content. If it is left out: the view that the contents were fetched in. A section's and a block's id belong to their view.
+
+Flags of the command line:
+  --json
+      Prints the whole response as JSON on standard output, as the API returned it. Each member that this text names is in it.
+  --idempotency-key KEY
+      Your own key for this call, 1 to 255 characters. The same key with the same flags returns the first response and is charged once. If it is left out, the command line makes a key and stores it until the response has arrived, for 24 hours at most. A command that ended without its response sends that key if it is run again with the same arguments and flags, so the call is charged once.
+  --traceparent VALUE
+      A trace context for this call, for your own tracing. It is sent to no source.
+  --help
+      Prints this text.
+
+Exit codes: 0. `getclean help exit-codes` lists all.

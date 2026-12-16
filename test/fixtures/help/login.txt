@@ -1,0 +1,17 @@
+getclean login [flags]
+
+Signs in to getclean through the browser, so that the commands work without an API key.
+
+The browser opens the sign in page, where you read what the command line is allowed to do and approve it. The sign in is then stored on this machine, in a file that only you can read. Each command renews it when it has to. `getclean logout` ends it. If `GETCLEAN_API_KEY` is set, a command uses that key and not the sign in.
+
+Examples:
+  getclean login
+  getclean login --device-code
+
+Flags of the command line:
+  --device-code
+      Signs in with a code in place of a browser on this machine: for a machine without a browser, such as a server. The command prints an address and a code, and you approve in a browser on any device.
+  --help
+      Prints this text.
+
+Exit codes: 0 signed in, 8 the sign in was not approved or not finished in time, 1 the sign in server gave no answer.

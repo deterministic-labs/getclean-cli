@@ -1,0 +1,20 @@
+getclean get-datasource <datasource_id> [flags]
+
+Reads one entry of the catalog of datasources whole, at no charge: what it covers, how it is reached, which filters and query operators it takes, and which identifier codes it finds things by.
+
+Examples:
+  getclean get-datasource courtlistener
+
+Arguments:
+  <datasource_id>  TEXT
+      The id of the datasource, such as `web`.
+
+Flags of the command line:
+  --json
+      Prints the whole response as JSON on standard output, as the API returned it. Each member that this text names is in it.
+  --traceparent VALUE
+      A trace context for this call, for your own tracing. It is sent to no source.
+  --help
+      Prints this text.
+
+Exit codes: 0. `getclean help exit-codes` lists all.

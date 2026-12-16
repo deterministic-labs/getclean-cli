@@ -1,0 +1,864 @@
+{
+  "fetch_contents": {
+    "markdown": true,
+    "html": true,
+    "doclang": true,
+    "blocks": {
+      "[]": {
+        "page_label": true,
+        "text": true,
+        "links": {
+          "[]": {
+            "url": true,
+            "text": true
+          }
+        },
+        "table": {
+          "caption": true,
+          "rows": true
+        },
+        "image": {
+          "url": true,
+          "alt": true,
+          "caption": true
+        },
+        "embed": {
+          "url": true
+        },
+        "media": {
+          "url": true
+        }
+      }
+    },
+    "links": {
+      "[]": {
+        "url": true,
+        "text": true
+      }
+    },
+    "sections": {
+      "[]": {
+        "title": true
+      }
+    },
+    "highlights": {
+      "[]": {
+        "text": true,
+        "page_label": true
+      }
+    },
+    "summary": true,
+    "schema_values": true,
+    "schema_statuses": {
+      "*": {
+        "text": true,
+        "page_label": true
+      }
+    },
+    "hidden_text": {
+      "[]": {
+        "text": "empty"
+      }
+    },
+    "source": {
+      "url": true,
+      "final_url": true,
+      "redirects": {
+        "[]": {
+          "url": true
+        }
+      },
+      "media_type": true,
+      "archive": {
+        "url": true
+      },
+      "title": true,
+      "authors": true,
+      "publisher": true,
+      "canonical_url": true,
+      "language": true,
+      "language_versions": {
+        "[]": {
+          "url": true
+        }
+      },
+      "profile": {
+        "review": {
+          "by": true
+        }
+      },
+      "declared_terms": {
+        "[]": {
+          "as_found": true,
+          "url": true
+        }
+      },
+      "structured_data": true,
+      "origins": {
+        "[]": {
+          "origin": true
+        }
+      },
+      "blocked_by": true
+    },
+    "raw_html": {
+      "data_base64": true,
+      "media_type": true
+    }
+  },
+  "list_contents": {
+    "contents": {
+      "[]": {
+        "markdown": true,
+        "sections": {
+          "[]": {
+            "title": true
+          }
+        },
+        "highlights": {
+          "[]": {
+            "text": true,
+            "page_label": true
+          }
+        },
+        "summary": true,
+        "schema_values": true,
+        "schema_statuses": {
+          "*": {
+            "text": true,
+            "page_label": true
+          }
+        },
+        "source": {
+          "url": true,
+          "final_url": true,
+          "title": true
+        }
+      }
+    }
+  },
+  "get_contents": {
+    "markdown": true,
+    "html": true,
+    "doclang": true,
+    "blocks": {
+      "[]": {
+        "page_label": true,
+        "text": true,
+        "links": {
+          "[]": {
+            "url": true,
+            "text": true
+          }
+        },
+        "table": {
+          "caption": true,
+          "rows": true
+        },
+        "image": {
+          "url": true,
+          "alt": true,
+          "caption": true
+        },
+        "embed": {
+          "url": true
+        },
+        "media": {
+          "url": true
+        }
+      }
+    },
+    "links": {
+      "[]": {
+        "url": true,
+        "text": true
+      }
+    },
+    "sections": {
+      "[]": {
+        "title": true
+      }
+    },
+    "highlights": {
+      "[]": {
+        "text": true,
+        "page_label": true
+      }
+    },
+    "summary": true,
+    "schema_values": true,
+    "schema_statuses": {
+      "*": {
+        "text": true,
+        "page_label": true
+      }
+    },
+    "hidden_text": {
+      "[]": {
+        "text": "empty"
+      }
+    },
+    "source": {
+      "url": true,
+      "final_url": true,
+      "redirects": {
+        "[]": {
+          "url": true
+        }
+      },
+      "media_type": true,
+      "archive": {
+        "url": true
+      },
+      "title": true,
+      "authors": true,
+      "publisher": true,
+      "canonical_url": true,
+      "language": true,
+      "language_versions": {
+        "[]": {
+          "url": true
+        }
+      },
+      "profile": {
+        "review": {
+          "by": true
+        }
+      },
+      "declared_terms": {
+        "[]": {
+          "as_found": true,
+          "url": true
+        }
+      },
+      "structured_data": true,
+      "origins": {
+        "[]": {
+          "origin": true
+        }
+      },
+      "blocked_by": true
+    },
+    "raw_html": {
+      "data_base64": true,
+      "media_type": true
+    }
+  },
+  "get_section": {
+    "final_url": true,
+    "section": {
+      "title": true
+    },
+    "markdown": true,
+    "html": true,
+    "doclang": true,
+    "blocks": {
+      "[]": {
+        "page_label": true,
+        "text": true,
+        "links": {
+          "[]": {
+            "url": true,
+            "text": true
+          }
+        },
+        "table": {
+          "caption": true,
+          "rows": true
+        },
+        "image": {
+          "url": true,
+          "alt": true,
+          "caption": true
+        },
+        "embed": {
+          "url": true
+        },
+        "media": {
+          "url": true
+        }
+      }
+    },
+    "links": {
+      "[]": {
+        "url": true,
+        "text": true
+      }
+    },
+    "sections": {
+      "[]": {
+        "title": true
+      }
+    }
+  },
+  "list_blocks": {
+    "final_url": true,
+    "blocks": {
+      "[]": {
+        "page_label": true,
+        "text": true,
+        "links": {
+          "[]": {
+            "url": true,
+            "text": true
+          }
+        },
+        "table": {
+          "caption": true,
+          "rows": true
+        },
+        "image": {
+          "url": true,
+          "alt": true,
+          "caption": true
+        },
+        "embed": {
+          "url": true
+        },
+        "media": {
+          "url": true
+        }
+      }
+    }
+  },
+  "list_links": {
+    "final_url": true,
+    "links": {
+      "[]": {
+        "url": true,
+        "text": true
+      }
+    }
+  },
+  "upload_contents": {
+    "contents": {
+      "markdown": true,
+      "html": true,
+      "doclang": true,
+      "blocks": {
+        "[]": {
+          "page_label": true,
+          "text": true,
+          "links": {
+            "[]": {
+              "url": true,
+              "text": true
+            }
+          },
+          "table": {
+            "caption": true,
+            "rows": true
+          },
+          "image": {
+            "url": true,
+            "alt": true,
+            "caption": true
+          },
+          "embed": {
+            "url": true
+          },
+          "media": {
+            "url": true
+          }
+        }
+      },
+      "links": {
+        "[]": {
+          "url": true,
+          "text": true
+        }
+      },
+      "sections": {
+        "[]": {
+          "title": true
+        }
+      },
+      "highlights": {
+        "[]": {
+          "text": true,
+          "page_label": true
+        }
+      },
+      "summary": true,
+      "schema_values": true,
+      "schema_statuses": {
+        "*": {
+          "text": true,
+          "page_label": true
+        }
+      },
+      "hidden_text": {
+        "[]": {
+          "text": "empty"
+        }
+      },
+      "source": {
+        "url": true,
+        "final_url": true,
+        "redirects": {
+          "[]": {
+            "url": true
+          }
+        },
+        "media_type": true,
+        "archive": {
+          "url": true
+        },
+        "title": true,
+        "authors": true,
+        "publisher": true,
+        "canonical_url": true,
+        "language": true,
+        "language_versions": {
+          "[]": {
+            "url": true
+          }
+        },
+        "profile": {
+          "review": {
+            "by": true
+          }
+        },
+        "declared_terms": {
+          "[]": {
+            "as_found": true,
+            "url": true
+          }
+        },
+        "structured_data": true,
+        "origins": {
+          "[]": {
+            "origin": true
+          }
+        },
+        "blocked_by": true
+      },
+      "raw_html": {
+        "data_base64": true,
+        "media_type": true
+      }
+    }
+  },
+  "fetch_contents_batch": {
+    "results": {
+      "[]": {
+        "contents": {
+          "markdown": true,
+          "html": true,
+          "doclang": true,
+          "blocks": {
+            "[]": {
+              "page_label": true,
+              "text": true,
+              "links": {
+                "[]": {
+                  "url": true,
+                  "text": true
+                }
+              },
+              "table": {
+                "caption": true,
+                "rows": true
+              },
+              "image": {
+                "url": true,
+                "alt": true,
+                "caption": true
+              },
+              "embed": {
+                "url": true
+              },
+              "media": {
+                "url": true
+              }
+            }
+          },
+          "links": {
+            "[]": {
+              "url": true,
+              "text": true
+            }
+          },
+          "sections": {
+            "[]": {
+              "title": true
+            }
+          },
+          "highlights": {
+            "[]": {
+              "text": true,
+              "page_label": true
+            }
+          },
+          "summary": true,
+          "schema_values": true,
+          "schema_statuses": {
+            "*": {
+              "text": true,
+              "page_label": true
+            }
+          },
+          "hidden_text": {
+            "[]": {
+              "text": "empty"
+            }
+          },
+          "source": {
+            "url": true,
+            "final_url": true,
+            "redirects": {
+              "[]": {
+                "url": true
+              }
+            },
+            "media_type": true,
+            "archive": {
+              "url": true
+            },
+            "title": true,
+            "authors": true,
+            "publisher": true,
+            "canonical_url": true,
+            "language": true,
+            "language_versions": {
+              "[]": {
+                "url": true
+              }
+            },
+            "profile": {
+              "review": {
+                "by": true
+              }
+            },
+            "declared_terms": {
+              "[]": {
+                "as_found": true,
+                "url": true
+              }
+            },
+            "structured_data": true,
+            "origins": {
+              "[]": {
+                "origin": true
+              }
+            },
+            "blocked_by": true
+          },
+          "raw_html": {
+            "data_base64": true,
+            "media_type": true
+          }
+        }
+      }
+    }
+  },
+  "highlight_contents": {
+    "final_url": true,
+    "highlights": {
+      "[]": {
+        "text": true,
+        "page_label": true
+      }
+    },
+    "markdown": true,
+    "html": true,
+    "blocks": {
+      "[]": {
+        "page_label": true,
+        "text": true,
+        "links": {
+          "[]": {
+            "url": true,
+            "text": true
+          }
+        },
+        "table": {
+          "caption": true,
+          "rows": true
+        },
+        "image": {
+          "url": true,
+          "alt": true,
+          "caption": true
+        },
+        "embed": {
+          "url": true
+        },
+        "media": {
+          "url": true
+        }
+      }
+    }
+  },
+  "fill_schema": {
+    "final_url": true,
+    "schema_values": true,
+    "schema_statuses": {
+      "*": {
+        "text": true,
+        "page_label": true
+      }
+    }
+  },
+  "summarize_contents": {
+    "final_url": true,
+    "summary": true
+  },
+  "compare_contents": {
+    "changes": {
+      "[]": {
+        "before": {
+          "page_label": true,
+          "text": true
+        },
+        "after": {
+          "page_label": true,
+          "text": true
+        },
+        "cells": {
+          "[]": {
+            "before_text": true,
+            "after_text": true
+          }
+        }
+      }
+    }
+  },
+  "search": {
+    "coverage_gaps": {
+      "[]": {
+        "source_text": true
+      }
+    },
+    "candidates": {
+      "[]": {
+        "url": true,
+        "canonical_url": true,
+        "final_url": true,
+        "title": true,
+        "source_profile": {
+          "review": {
+            "by": true
+          }
+        },
+        "language_versions": {
+          "[]": {
+            "url": true
+          }
+        },
+        "declared": true,
+        "access": {
+          "declared_terms": {
+            "[]": {
+              "as_found": true,
+              "url": true
+            }
+          }
+        },
+        "excerpts": {
+          "[]": {
+            "text": true
+          }
+        },
+        "contents": {
+          "markdown": true,
+          "sections": {
+            "[]": {
+              "title": true
+            }
+          },
+          "highlights": {
+            "[]": {
+              "text": true,
+              "page_label": true
+            }
+          },
+          "summary": true,
+          "schema_values": true,
+          "schema_statuses": {
+            "*": {
+              "text": true,
+              "page_label": true
+            }
+          },
+          "source": {
+            "url": true,
+            "final_url": true,
+            "title": true
+          }
+        }
+      }
+    },
+    "record": {
+      "text": true
+    },
+    "datasources_searched": {
+      "[]": {
+        "coverage": true,
+        "source_defaults": true,
+        "results_page_url": true,
+        "source_text": true
+      }
+    }
+  },
+  "get_search": {
+    "coverage_gaps": {
+      "[]": {
+        "source_text": true
+      }
+    },
+    "candidates": {
+      "[]": {
+        "url": true,
+        "canonical_url": true,
+        "final_url": true,
+        "title": true,
+        "source_profile": {
+          "review": {
+            "by": true
+          }
+        },
+        "language_versions": {
+          "[]": {
+            "url": true
+          }
+        },
+        "declared": true,
+        "access": {
+          "declared_terms": {
+            "[]": {
+              "as_found": true,
+              "url": true
+            }
+          }
+        },
+        "excerpts": {
+          "[]": {
+            "text": true
+          }
+        },
+        "contents": {
+          "markdown": true,
+          "sections": {
+            "[]": {
+              "title": true
+            }
+          },
+          "highlights": {
+            "[]": {
+              "text": true,
+              "page_label": true
+            }
+          },
+          "summary": true,
+          "schema_values": true,
+          "schema_statuses": {
+            "*": {
+              "text": true,
+              "page_label": true
+            }
+          },
+          "source": {
+            "url": true,
+            "final_url": true,
+            "title": true
+          }
+        }
+      }
+    },
+    "record": {
+      "text": true
+    },
+    "datasources_searched": {
+      "[]": {
+        "coverage": true,
+        "source_defaults": true,
+        "results_page_url": true,
+        "source_text": true
+      }
+    }
+  },
+  "search_batch": {
+    "results": {
+      "[]": {
+        "search": {
+          "coverage_gaps": {
+            "[]": {
+              "source_text": true
+            }
+          },
+          "candidates": {
+            "[]": {
+              "url": true,
+              "canonical_url": true,
+              "final_url": true,
+              "title": true,
+              "source_profile": {
+                "review": {
+                  "by": true
+                }
+              },
+              "language_versions": {
+                "[]": {
+                  "url": true
+                }
+              },
+              "declared": true,
+              "access": {
+                "declared_terms": {
+                  "[]": {
+                    "as_found": true,
+                    "url": true
+                  }
+                }
+              },
+              "excerpts": {
+                "[]": {
+                  "text": true
+                }
+              },
+              "contents": {
+                "markdown": true,
+                "sections": {
+                  "[]": {
+                    "title": true
+                  }
+                },
+                "highlights": {
+                  "[]": {
+                    "text": true,
+                    "page_label": true
+                  }
+                },
+                "summary": true,
+                "schema_values": true,
+                "schema_statuses": {
+                  "*": {
+                    "text": true,
+                    "page_label": true
+                  }
+                },
+                "source": {
+                  "url": true,
+                  "final_url": true,
+                  "title": true
+                }
+              }
+            }
+          },
+          "record": {
+            "text": true
+          },
+          "datasources_searched": {
+            "[]": {
+              "coverage": true,
+              "source_defaults": true,
+              "results_page_url": true,
+              "source_text": true
+            }
+          }
+        }
+      }
+    }
+  }
+}

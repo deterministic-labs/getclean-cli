@@ -1,0 +1,22 @@
+getclean cancel-job <job_id> [flags]
+
+Asks a running job to stop, at no charge for the call.
+
+The pages read before are stored and charged, and `get-contents` reads them once the job has a `contents_id`. A job with no page read leaves nothing, and nothing is charged for it. The job can finish before it stops. A job that is finished is not changed, so the command is safe to repeat.
+
+Examples:
+  getclean cancel-job job_8Rt2mqW4nXc7Lp0aVd3KfZ
+
+Arguments:
+  <job_id>  TEXT
+      The id of the job: `job_` and 22 letters or digits.
+
+Flags of the command line:
+  --json
+      Prints the whole response as JSON on standard output, as the API returned it. Each member that this text names is in it.
+  --traceparent VALUE
+      A trace context for this call, for your own tracing. It is sent to no source.
+  --help
+      Prints this text.
+
+Exit codes: as `get-job`. `getclean help exit-codes` lists all.

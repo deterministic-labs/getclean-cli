@@ -1,0 +1,30 @@
+getclean get-search <search_id> [flags]
+
+Reads a stored search again by its `srch_` id, at no charge and without searching again: the results as they were returned, the results behind them, and the record of what ran.
+
+The first page is the first response. Each later page, through `--page-token`, has the next results of the stored list, each with `dropped_reason`: why it was not among the first. With `--json`, the response has what a report's method section needs: what ran on each datasource and what each filter did there, each wording with its language, and what ordered the list.
+
+Examples:
+  getclean get-search srch_4HmQ2x7LkT9aVbN3cRd8We --json
+
+Arguments:
+  <search_id>  TEXT
+      The id of the search: `srch_` and 22 letters or digits.
+
+Flags:
+  --view full|compact
+      `full` returns the whole record of the search, with what ran on each datasource. `compact` returns the results with their facts. If it is left out: `full`.
+  --page-size INTEGER
+      The most results on one page, from 1 to 50. If it is left out: the `max_candidates` of the search.
+  --page-token TEXT
+      The `next_page_token` of the response before, unchanged. It is printed on standard error after the output, and a response without one was the last page. The other flags have to be the same as before.
+
+Flags of the command line:
+  --json
+      Prints the whole response as JSON on standard output, as the API returned it. Each member that this text names is in it.
+  --traceparent VALUE
+      A trace context for this call, for your own tracing. It is sent to no source.
+  --help
+      Prints this text.
+
+Exit codes: 0 delivered, 3 failed, 4 refused, 5 partial, 6 a human is needed, by the stored outcome. `getclean help exit-codes` lists all.

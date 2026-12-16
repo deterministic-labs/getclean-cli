@@ -1,0 +1,17 @@
+Exit codes
+
+  0    Delivered. Also each response that has no outcome: a list, a section, a comparison, the limits.
+  1    The service failed, or gave no answer. Also an upload in which the file that was read is not the file that was sent.
+  2    The command or its input is wrong: an unknown flag, a value that the API refuses, an id that is not there or has expired.
+  3    The source failed: it could not be fetched. Also a batch with no item delivered or partial, and a job that was canceled with nothing read.
+  4    Refused: the source was not read, and the same request will not work. The response names the reason.
+  5    Partial: a part was read. Also a batch with only some of its items delivered or partial. The response says what is missing.
+  6    A human is needed, for example where a sign in page or a purchase wall stood in place of the page.
+  7    Not finished: a job still runs, or the rate limit asks for a wait. The next step is printed.
+  8    The credential is missing or was rejected, or a sign in did not finish.
+  9    The account's owner has to act: the credit, a budget, a policy, a scope of an API key, or a datasource's login.
+  129  Stopped because the terminal was closed.
+  130  Stopped by Ctrl-C.
+  143  Stopped by a signal.
+
+What was printed before the exit stays true: with 5 the text of the part is on standard output.

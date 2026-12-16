@@ -1,0 +1,26 @@
+getclean get-job <job_id> [flags]
+
+Returns the state of a job that `upload-contents` started, at no charge, and waits for the job to finish for up to `--wait-seconds`.
+
+`state` is `queued`, `running`, `completed`, `failed` or `canceled`, and `finished` says whether that state is final. `counts` has the pages read, failed and left. Once `contents_id` is set, `get-contents` reads what was read, also the pages of a job that was canceled or stopped. A failed job without contents has `problem`, which says why.
+
+Examples:
+  getclean get-job job_8Rt2mqW4nXc7Lp0aVd3KfZ --wait-seconds 60
+
+Arguments:
+  <job_id>  TEXT
+      The id of the job: `job_` and 22 letters or digits.
+
+Flags:
+  --wait-seconds NUMBER
+      The most seconds to wait for the job to finish, from 0 to 90. If it is left out: 0.
+
+Flags of the command line:
+  --json
+      Prints the whole response as JSON on standard output, as the API returned it. Each member that this text names is in it.
+  --traceparent VALUE
+      A trace context for this call, for your own tracing. It is sent to no source.
+  --help
+      Prints this text.
+
+Exit codes: 7 a job that is not finished. A finished job: 0 delivered, 3 failed, 4 refused, 5 partial or 6 a human is needed, by the outcome of what it read. 3 also a job that was canceled with nothing read. A job that failed with nothing read: the code of its problem. `getclean help exit-codes` lists all.

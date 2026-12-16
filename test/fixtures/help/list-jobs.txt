@@ -1,0 +1,28 @@
+getclean list-jobs [flags]
+
+Lists the jobs of the account, newest first, at no charge, so that a job started earlier is found again.
+
+Each entry is the job as `get-job` returns it, with its `contents_id` once something was read.
+
+Examples:
+  getclean list-jobs --state running
+
+Flags:
+  --state TEXT
+      Only jobs in this state: `queued`, `running`, `completed`, `failed` or `canceled`.
+  --kind TEXT
+      Only jobs of this kind: `upload_contents`.
+  --page-size INTEGER
+      The most entries on one page of results, from 1 to 200. If it is left out: 50.
+  --page-token TEXT
+      The `next_page_token` of the response before, unchanged. It is printed on standard error after the output, and a response without one was the last page. The other flags have to be the same as before.
+
+Flags of the command line:
+  --json
+      Prints the whole response as JSON on standard output, as the API returned it. Each member that this text names is in it.
+  --traceparent VALUE
+      A trace context for this call, for your own tracing. It is sent to no source.
+  --help
+      Prints this text.
+
+Exit codes: 0. `getclean help exit-codes` lists all.

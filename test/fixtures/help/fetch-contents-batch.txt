@@ -1,0 +1,67 @@
+getclean fetch-contents-batch <items> [flags]
+
+Fetches 1 to 20 web pages or documents by their URLs in one call and returns a tally of the outcomes first, then one entry for each URL in the order sent: its stored contents, or the problem that skipped it.
+
+Each item has its own `url`. Each other flag is as in `fetch-contents` and holds for every item. Without `--json`, the command prints one row for each item, with its id and its outcome, or with the problem that skipped it. `get-contents` reads one entry's text or its outline, the list of its sections, by that id at no charge, and a source that would pass `--max-total-characters` comes with its outline and no text.
+
+Each fetch is charged. A source that could not be read, and an item that was skipped, are not.
+
+Examples:
+  getclean fetch-contents-batch '[{"url": "https://a.example/report"}, {"url": "https://b.example/filing"}]' --max-characters 0
+  getclean fetch-contents-batch @items.json --json
+
+Arguments:
+  <items>  JSON|@FILE
+      The sources to fetch, 1 to 20, as a list of objects. Each has `url` and, if wanted, `label`, `highlights`, `baseline_fingerprint`, `as_of_date`, `subject_country` and `subject_language`.
+
+Flags:
+  --max-characters INTEGER
+      The most text for one source, in characters. `0` returns the outline and the facts without text. Otherwise 1000 to 1000000. If it is left out: 20000.
+  --max-total-characters INTEGER
+      The most text in the whole response, in characters, from 1000 to 2000000. A source that would pass it comes with its outline and no text. If it is left out: 200000.
+  --wait-seconds NUMBER
+      The most seconds that each fetch works, from 5 to 90. If it is left out: 30. What is not finished by then is cut, and `outcome` or a notice names it.
+  --max-cost "AMOUNT CURRENCY"
+      The spending limit of this call: the most that it can be charged, as an amount and a currency, such as `"0.50 USD"`, in the account's currency. If it is left out, or is above `caps.call_cap`, the limit is `caps.call_cap`, which `get-limits` prints. What the limit cannot cover is left out, and the response names it. A value below the price of the smallest call is refused.
+  --scope main|whole_page
+      `main` returns the main content. `whole_page` returns the whole page, with the menus and the other parts around the content. If it is left out: `main`.
+  --formats TEXT   (once for each value)
+      The forms to return: any of `markdown`, `html`, `doclang`, `json`, `links`, `screenshot` and `raw_html`. `""` returns the facts alone. If it is left out: `markdown`.
+  --block-kinds TEXT   (once for each value)
+      Only blocks of these kinds: any of `text`, `heading`, `code`, `math`, `divider`, `interactive`, `table`, `image`, `embed` and `media`. If it is left out: all kinds.
+  --json-schema JSON|@FILE
+      A JSON Schema whose root has `type` `object` and `properties`, at most 50 KB. A model fills each property from the content, charged one model step. `fill-schema` does the same on stored contents.
+  --summary true|false
+      `true`: a model writes a summary of the content, charged one model step. `false`, or left out: no summary.
+  --deterministic-only true|false
+      `true`: no model works on this call. Highlights are found word for word only, and `--json-schema` and `--summary true` are refused. `false`, or left out: a model works where a flag asks for one.
+  --as-of-date TEXT
+      A past day as `YYYY-MM-DD`, in UTC. The page comes as an archive had it at the end of that day, and `source.archive` has the time of that copy.
+  --subject-country TEXT
+      The country to fetch from, as 2 capital letters, such as `DE`, for a page that differs by country. If it is left out: the account's own country.
+  --subject-language TEXT
+      The language to ask the site for, as a language tag, such as `de`. If it is left out: the language that getclean usually asks for, which `source.visitor.language` reports.
+  --recognition-languages TEXT   (once for each value)
+      The languages to expect in scanned text: 1 to 10 language tags, such as `de`. If it is left out, the language is detected.
+  --max-source-price "AMOUNT CURRENCY"
+      The most that getclean could pay a site that asks a price for the page. No site is paid, whatever the value: a page that asks a price ends `payment_required`, with the price in `cost.source_price`.
+  --retention hold|none
+      `none`: nothing is stored after the response. `hold`: the contents are stored 48 hours after their last use, and 30 days at most. If it is left out: the account's own setting.
+  --pinned-version TEXT
+      The version of getclean to read under, so that a later call reads in the same way. If it is left out: the current version.
+  --run-id TEXT
+      The run that the call belongs to: `run_default`, or `run_` and 22 letters or digits. If it is left out: `run_default`.
+  --metadata KEY=VALUE   (once for each value)
+      Your own labels, at most 20. They come back with the response and are sent to no source.
+
+Flags of the command line:
+  --json
+      Prints the whole response as JSON on standard output, as the API returned it. Each member that this text names is in it.
+  --idempotency-key KEY
+      Your own key for this call, 1 to 255 characters. The same key with the same flags returns the first response and is charged once. If it is left out, the command line makes a key and stores it until the response has arrived, for 24 hours at most. A command that ended without its response sends that key if it is run again with the same arguments and flags, so the call is charged once.
+  --traceparent VALUE
+      A trace context for this call, for your own tracing. It is sent to no source.
+  --help
+      Prints this text.
+
+Exit codes: 0 every item delivered or partial, 5 some were not, 3 none was. `getclean help exit-codes` lists all.

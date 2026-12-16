@@ -1,0 +1,7 @@
+getclean logout
+
+Ends the sign in: at the sign in server, and on this machine.
+
+It does not change `GETCLEAN_API_KEY`.
+
+Exit codes: 0 signed out, or no sign in was stored. 1 the sign in was removed from this machine and the sign in server gave no answer.

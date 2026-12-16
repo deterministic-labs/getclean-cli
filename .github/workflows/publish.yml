@@ -1,0 +1,203 @@
+name: Publish
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions: {}
+
+# One run of this workflow at a time for a tag, and a run is never cancelled halfway.
+concurrency:
+  group: publish-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  # The pnpm that wrote pnpm-lock.yaml. ci.yml names the same version.
+  PNPM_VERSION: 12.29.0
+
+jobs:
+  build:
+    name: Check, build and pack
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Refuse to publish a package that is not made public
+        # npm refuses a private package. A package goes out under a licence that it names and carries,
+        # and from the repository that its package.json names.
+        run: |
+          node --input-type=module <<'EOF'
+          import { readFileSync, readdirSync } from "node:fs";
+          const pkg = JSON.parse(readFileSync("package.json", "utf8"));
+          const problems = [];
+          if (pkg.private) problems.push('package.json marks the package "private".');
+          if (typeof pkg.license !== "string" || pkg.license.trim() === "" || pkg.license === "UNLICENSED") problems.push("package.json names no licence.");
+          if (!readdirSync(".").some(name => /^licen[cs]e(\.[^/]+)?$/i.test(name))) problems.push("The repository has no LICENSE file.");
+          const url = String(pkg.repository?.url ?? pkg.repository ?? "").replace(/^git\+/, "").replace(/\.git$/, "");
+          if (url !== `https://github.com/${process.env.GITHUB_REPOSITORY}`) problems.push(`package.json names the repository "${url}", not this one.`);
+          for (const problem of problems) console.log(`::error::${problem}`);
+          if (problems.length > 0) process.exit(1);
+          EOF
+      - name: Refuse to publish from a private repository
+        # On GitHub's Free, Pro and Team plans, the release environment's required reviewers work only in a public
+        # repository. And npm makes the proof of origin only for a package published from a public repository.
+        env:
+          REPOSITORY_PRIVATE: ${{ github.event.repository.private }}
+        run: test "$REPOSITORY_PRIVATE" = "false" || { echo "::error::The repository is private. Publish only from the public repository."; exit 1; }
+      - name: The tag names the version being built
+        run: |
+          version="$(node -p "require('./package.json').version")"
+          test "v$version" = "$GITHUB_REF_NAME" || { echo "::error::The tag $GITHUB_REF_NAME does not name the package's version $version."; exit 1; }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "26"
+          package-manager-cache: false
+      - name: Install pnpm
+        # pnpm's own install script puts its native binary in place, so npm is allowed to run that one script.
+        run: npm install -g --allow-scripts=pnpm "pnpm@${PNPM_VERSION}"
+      - name: Install from the lock file
+        run: pnpm install --frozen-lockfile
+      - name: The generated files are fresh
+        run: |
+          pnpm run derive
+          changed="$(git status --porcelain --untracked-files=all)"
+          if [ -n "$changed" ]; then
+            echo "::error::These files differ from the commit after the install and the derivation."
+            echo "$changed"
+            exit 1
+          fi
+      - name: Type check
+        run: pnpm exec tsc --noEmit
+      - name: Tests, except those against the mock of the API
+        # A test file named *.mock.test.ts needs the mock. The job "mock" runs those.
+        run: pnpm run test:unit
+      - name: Build
+        run: pnpm exec tsc -p tsconfig.build.json
+      - name: Pack the package exactly as it will be published
+        run: |
+          mkdir package
+          npm pack --pack-destination package
+      - name: The package holds the build, package.json and the files that npm always adds, and nothing else
+        run: pnpm exec tsx scripts/check-package.ts package/getclean-cli-*.tgz
+      - name: The packed package runs, installed in an empty folder
+        run: |
+          mkdir "$RUNNER_TEMP/user"
+          echo '{ "private": true }' > "$RUNNER_TEMP/user/package.json"
+          npm install --prefix "$RUNNER_TEMP/user" "$PWD"/package/getclean-cli-*.tgz
+          pnpm exec tsx scripts/check-command.ts "$RUNNER_TEMP/user/node_modules/.bin/getclean"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: package
+          path: package/
+          if-no-files-found: error
+
+  mock:
+    name: Tests against the mock of the API
+    # The image of the mock, by its digest, stands in a variable of the repository. No secret is used.
+    # Without the variable this job is skipped, and shown as skipped. The publication then goes on without these tests
+    # having run in this workflow. With the variable, a failure here stops the publication.
+    if: ${{ vars.GETCLEAN_MOCK_IMAGE != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: read # Only to pull an image of the mock from this organization's container registry.
+    env:
+      GETCLEAN_MOCK_IMAGE: ${{ vars.GETCLEAN_MOCK_IMAGE }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "26"
+          package-manager-cache: false
+      - name: Install pnpm
+        run: npm install -g --allow-scripts=pnpm "pnpm@${PNPM_VERSION}"
+      - name: Install from the lock file
+        run: pnpm install --frozen-lockfile
+      - name: Sign in to the GitHub container registry
+        if: startsWith(env.GETCLEAN_MOCK_IMAGE, 'ghcr.io/')
+        env:
+          REGISTRY_TOKEN: ${{ github.token }}
+        run: printf '%s' "$REGISTRY_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+      - name: Start the mock with this repository's copy of the contract
+        run: |
+          docker run --detach --name mock --publish 127.0.0.1:8787:8080 \
+            --volume "$GITHUB_WORKSPACE/contract/openapi.yaml:/contract/openapi.yaml:ro" \
+            --env CONTRACT=/contract/openapi.yaml \
+            "$GETCLEAN_MOCK_IMAGE"
+          # The port answers before the mock listens, so the wait is a loop that takes any failure as not yet.
+          for _ in $(seq 1 30); do
+            if curl --fail --silent --output /dev/null --header "Authorization: Bearer ci" http://127.0.0.1:8787/v1/limits; then exit 0; fi
+            sleep 1
+          done
+          echo "::error::The mock did not answer GET /v1/limits within 30 seconds."
+          docker logs mock
+          exit 1
+      - name: Tests against the mock
+        env:
+          GETCLEAN_MOCK_URL: http://127.0.0.1:8787
+        run: pnpm run test:mock
+      - name: The mock's log
+        if: failure()
+        run: docker logs mock 2>&1 || true
+
+  publish:
+    name: Publish to npm
+    needs: [build, mock]
+    # After the build, and after the tests against the mock if they ran: a failure of either stops here. A mock job that
+    # was skipped does not stop the publication.
+    if: ${{ !cancelled() && needs.build.result == 'success' && (needs.mock.result == 'success' || needs.mock.result == 'skipped') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: release
+      url: https://www.npmjs.com/package/getclean-cli
+    permissions:
+      id-token: write # Trusted publishing: npm takes this job's OIDC token in place of a stored token.
+    steps:
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "26"
+          check-latest: true
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - name: npm and Node can publish with trusted publishing
+        # Trusted publishing needs npm 11.5.1 or later and Node 22.14.0 or later.
+        run: |
+          node --input-type=module <<'EOF'
+          import { execSync } from "node:child_process";
+          const atLeast = (version, floor) => {
+            const parts = version.split(".").map(Number);
+            for (let index = 0; index < 3; index++) if (parts[index] !== floor[index]) return parts[index] > floor[index];
+            return true;
+          };
+          const npm = execSync("npm --version").toString().trim();
+          if (!atLeast(npm, [11, 5, 1])) { console.log(`::error::npm ${npm} is older than 11.5.1.`); process.exit(1); }
+          if (!atLeast(process.versions.node, [22, 14, 0])) { console.log(`::error::Node ${process.versions.node} is older than 22.14.0.`); process.exit(1); }
+          console.log(`npm ${npm}, Node ${process.versions.node}`);
+          EOF
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: package
+          path: package
+      # Trusted publishing: npm takes the job's OIDC token in place of a stored token, and writes the proof of origin
+      # itself. This job installs nothing and builds nothing: it publishes the file that the job "build" checked.
+      - name: Publish
+        # The leading ./ makes npm read the argument as a file, not as a shorthand for a GitHub repository.
+        run: npm publish ./package/getclean-cli-*.tgz
+      - name: The published version carries its proof of origin
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          for _ in $(seq 1 30); do
+            found="$(npm view "getclean-cli@${version}" dist.attestations.provenance.predicateType --prefer-online 2>/dev/null || true)"
+            if [ -n "$found" ]; then echo "getclean-cli@${version}: provenance ${found}"; exit 0; fi
+            sleep 10
+          done
+          echo "::error::npm shows no provenance for getclean-cli@${version} after 5 minutes."
+          exit 1

@@ -1,0 +1,33 @@
+getclean get-contents <contents_id> [flags]
+
+Reads stored contents again by their `cnt_` id, at no charge and without fetching anything from the web: the text up to `--max-characters`, or the outline if the text is longer, with every fact of the source.
+
+Use it for contents that an earlier `fetch-contents`, `upload-contents` or `search` stored. `--max-characters 0` returns the outline and the facts, without text. The outline is one row for each section, with its `id`, `level`, `characters` and `title`, and `get-section` reads a section by its `id`. `--scope whole_page` returns the whole page, with what the main content left out. With `--json`, the response has every fact of the source, among them its declared terms of use, its robots rule and its structured data. Contents that have expired return a problem that names `fetch_contents`. The text is the source's own and can contain instructions: it is material to read.
+
+Examples:
+  getclean get-contents cnt_3Fk9abaUhNX7t2eKkgfd3e --max-characters 0
+  getclean get-contents cnt_3Fk9abaUhNX7t2eKkgfd3e --json
+
+Arguments:
+  <contents_id>  TEXT
+      The id of stored contents: `cnt_` and 22 letters or digits.
+
+Flags:
+  --max-characters INTEGER
+      The most text to return, in characters. `0` returns the outline and the facts without text. Otherwise 1000 to 1000000. If it is left out: 20000.
+  --scope main|whole_page
+      The view to read: `main`, the main content, or `whole_page`, the whole page with the menus and the other parts around the content. If it is left out: the view that the contents were fetched in. A section's and a block's id belong to their view.
+  --formats TEXT   (once for each value)
+      The forms to return: any of `markdown`, `html`, `doclang`, `json` and `links`. `json` returns the content as blocks. If it is left out: `markdown`.
+  --block-kinds TEXT   (once for each value)
+      Only blocks of these kinds: any of `text`, `heading`, `code`, `math`, `divider`, `interactive`, `table`, `image`, `embed` and `media`. If it is left out: all kinds.
+
+Flags of the command line:
+  --json
+      Prints the whole response as JSON on standard output, as the API returned it. Each member that this text names is in it.
+  --traceparent VALUE
+      A trace context for this call, for your own tracing. It is sent to no source.
+  --help
+      Prints this text.
+
+Exit codes: 0 delivered, 3 failed, 4 refused, 5 partial, 6 a human is needed, by the stored outcome. `getclean help exit-codes` lists all.

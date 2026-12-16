@@ -1,0 +1,14 @@
+How a value is written
+
+  A text or a number     --max-characters 0     --purpose "a report on AI compute"
+  true or false          --summary true
+  A list                 the flag once for each value:  --formats markdown --formats links
+                         an empty list:  --formats ""
+  JSON                   as text:  --contents '{"top": 2}'
+                         from a file:  --json-schema @schema.json
+                         from standard input:  --json-schema @-
+  Money                  --max-cost "0.50 USD"
+  Your own labels        --metadata project=alpha --metadata step=3
+  A file                 a path, or - for standard input
+
+Both `--flag value` and `--flag=value` are taken. A flag's name is the API's field name: `--max-characters` and `--max_characters` are the same flag. An argument can be given as its flag: `--url`, `--contents-id`. `--` ends the flags, so a value that starts with `-` can follow it. A value is sent as it is typed: the API checks it and names the valid values if it is wrong.

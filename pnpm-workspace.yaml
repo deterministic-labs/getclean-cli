@@ -1,0 +1,4 @@
+# pnpm runs the build script of a dependency only when this file allows it.
+# esbuild works from the platform package that pnpm installs beside it, so its script stays off.
+allowBuilds:
+  esbuild: false

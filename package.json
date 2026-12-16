@@ -1,0 +1,54 @@
+{
+  "name": "getclean-cli",
+  "version": "0.1.0",
+  "description": "The command line of getclean, the data layer for research agents.",
+  "homepage": "https://getclean.ai",
+  "author": {
+    "name": "Deterministic Labs",
+    "email": "support@getclean.ai",
+    "url": "https://getclean.ai"
+  },
+  "keywords": [
+    "getclean",
+    "cli",
+    "command-line",
+    "research-agents",
+    "web-data"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/deterministic-labs/getclean-cli.git"
+  },
+  "bugs": {
+    "url": "https://github.com/deterministic-labs/getclean-cli/issues"
+  },
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "getclean": "dist/bin.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "derive": "tsx scripts/derive.ts && tsx scripts/marks.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:unit": "vitest run --exclude \"test/**/*.mock.test.ts\"",
+    "test:mock": "vitest run .mock.test.ts"
+  },
+  "dependencies": {
+    "getclean": "0.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2",
+    "yaml": "2.9.1"
+  }
+}

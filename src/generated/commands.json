@@ -1,0 +1,2130 @@
+[
+  {
+    "name": "search",
+    "operation": "search",
+    "method": "POST",
+    "path": "/v1/search",
+    "keyed": true,
+    "ends": "outcome",
+    "args": [
+      {
+        "name": "query",
+        "flag": "--query",
+        "where": "body",
+        "required": false,
+        "kind": "text",
+        "list": false,
+        "placeholder": "TEXT"
+      }
+    ],
+    "flags": [
+      {
+        "name": "alternate_queries",
+        "flag": "--alternate-queries",
+        "where": "body",
+        "required": false,
+        "kind": "text",
+        "list": true,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "subject_identifiers",
+        "flag": "--subject-identifiers",
+        "where": "body",
+        "required": false,
+        "kind": "json",
+        "list": false,
+        "placeholder": "JSON|@FILE"
+      },
+      {
+        "name": "subject_country",
+        "flag": "--subject-country",
+        "where": "body",
+        "required": false,
+        "kind": "text",
+        "list": false,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "purpose",
+        "flag": "--purpose",
+        "where": "body",
+        "required": false,
+        "kind": "text",
+        "list": false,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "datasources",
+        "flag": "--datasources",
+        "where": "body",
+        "required": false,
+        "kind": "text",
+        "list": true,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "allowed_domains",
+        "flag": "--allowed-domains",
+        "where": "body",
+        "required": false,
+        "kind": "text",
+        "list": true,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "blocked_domains",
+        "flag": "--blocked-domains",
+        "where": "body",
+        "required": false,
+        "kind": "text",
+        "list": true,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "published_from",
+        "flag": "--published-from",
+        "where": "body",
+        "required": false,
+        "kind": "text",
+        "list": false,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "published_until",
+        "flag": "--published-until",
+        "where": "body",
+        "required": false,
+        "kind": "text",
+        "list": false,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "published_within_days",
+        "flag": "--published-within-days",
+        "where": "body",
+        "required": false,
+        "kind": "integer",
+        "list": false,
+        "placeholder": "INTEGER"
+      },
+      {
+        "name": "undated",
+        "flag": "--undated",
+        "where": "body",
+        "required": false,
+        "kind": "enum",
+        "list": false,
+        "placeholder": "shown|hidden"
+      },
+      {
+        "name": "languages",
+        "flag": "--languages",
+        "where": "body",
+        "required": false,
+        "kind": "text",
+        "list": true,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "media_types",
+        "flag": "--media-types",
+        "where": "body",
+        "required": false,
+        "kind": "text",
+        "list": true,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "safe_search",
+        "flag": "--safe-search",
+        "where": "body",
+        "required": false,
+        "kind": "enum",
+        "list": false,
+        "placeholder": "off|moderate|strict"
+      },
+      {
+        "name": "source_kinds",
+        "flag": "--source-kinds",
+        "where": "body",
+        "required": false,
+        "kind": "text",
+        "list": true,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "source_independence",
+        "flag": "--source-independence",
+        "where": "body",
+        "required": false,
+        "kind": "enum",
+        "list": false,
+        "placeholder": "independent|self"
+      },
+      {
+        "name": "as_of_date",
+        "flag": "--as-of-date",
+        "where": "body",
+        "required": false,
+        "kind": "text",
+        "list": false,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "max_per_datasource",
+        "flag": "--max-per-datasource",
+        "where": "body",
+        "required": false,
+        "kind": "integer",
+        "list": false,
+        "placeholder": "INTEGER"
+      },
+      {
+        "name": "ranking_instructions",
+        "flag": "--ranking-instructions",
+        "where": "body",
+        "required": false,
+        "kind": "text",
+        "list": false,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "ranking_priorities",
+        "flag": "--ranking-priorities",
+        "where": "body",
+        "required": false,
+        "kind": "enum",
+        "list": true,
+        "placeholder": "official|independent|primary|reviewed"
+      },
+      {
+        "name": "ranking_order",
+        "flag": "--ranking-order",
+        "where": "body",
+        "required": false,
+        "kind": "enum",
+        "list": false,
+        "placeholder": "relevance|newest|oldest"
+      },
+      {
+        "name": "ranking_preferred_domains",
+        "flag": "--ranking-preferred-domains",
+        "where": "body",
+        "required": false,
+        "kind": "text",
+        "list": true,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "ranking_max_per_domain",
+        "flag": "--ranking-max-per-domain",
+        "where": "body",
+        "required": false,
+        "kind": "integer",
+        "list": false,
+        "placeholder": "INTEGER"
+      },
+      {
+        "name": "max_candidates",
+        "flag": "--max-candidates",
+        "where": "body",
+        "required": false,
+        "kind": "integer",
+        "list": false,
+        "placeholder": "INTEGER"
+      },
+      {
+        "name": "max_excerpt_characters",
+        "flag": "--max-excerpt-characters",
+        "where": "body",
+        "required": false,
+        "kind": "integer",
+        "list": false,
+        "placeholder": "INTEGER"
+      },
+      {
+        "name": "max_total_characters",
+        "flag": "--max-total-characters",
+        "where": "body",
+        "required": false,
+        "kind": "integer",
+        "list": false,
+        "placeholder": "INTEGER"
+      },
+      {
+        "name": "contents",
+        "flag": "--contents",
+        "where": "body",
+        "required": false,
+        "kind": "json",
+        "list": false,
+        "placeholder": "JSON|@FILE"
+      },
+      {
+        "name": "view",
+        "flag": "--view",
+        "where": "body",
+        "required": false,
+        "kind": "enum",
+        "list": false,
+        "placeholder": "full|compact"
+      },
+      {
+        "name": "wait_seconds",
+        "flag": "--wait-seconds",
+        "where": "body",
+        "required": false,
+        "kind": "number",
+        "list": false,
+        "placeholder": "NUMBER"
+      },
+      {
+        "name": "max_cost",
+        "flag": "--max-cost",
+        "where": "body",
+        "required": false,
+        "kind": "money",
+        "list": false,
+        "placeholder": "\"AMOUNT CURRENCY\""
+      },
+      {
+        "name": "deterministic_only",
+        "flag": "--deterministic-only",
+        "where": "body",
+        "required": false,
+        "kind": "boolean",
+        "list": false,
+        "placeholder": "true|false"
+      },
+      {
+        "name": "pinned_version",
+        "flag": "--pinned-version",
+        "where": "body",
+        "required": false,
+        "kind": "text",
+        "list": false,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "run_id",
+        "flag": "--run-id",
+        "where": "body",
+        "required": false,
+        "kind": "text",
+        "list": false,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "record_form",
+        "flag": "--record-form",
+        "where": "body",
+        "required": false,
+        "kind": "text",
+        "list": false,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "metadata",
+        "flag": "--metadata",
+        "where": "body",
+        "required": false,
+        "kind": "map",
+        "list": true,
+        "placeholder": "KEY=VALUE"
+      },
+      {
+        "name": "max_source_price",
+        "flag": "--max-source-price",
+        "where": "body",
+        "required": false,
+        "kind": "money",
+        "list": false,
+        "placeholder": "\"AMOUNT CURRENCY\""
+      },
+      {
+        "name": "retention",
+        "flag": "--retention",
+        "where": "body",
+        "required": false,
+        "kind": "enum",
+        "list": false,
+        "placeholder": "hold|none"
+      }
+    ]
+  },
+  {
+    "name": "search-batch",
+    "operation": "search_batch",
+    "method": "POST",
+    "path": "/v1/search:batch",
+    "keyed": true,
+    "ends": "batch",
+    "args": [
+      {
+        "name": "items",
+        "flag": "--items",
+        "where": "body",
+        "required": true,
+        "kind": "json",
+        "list": false,
+        "placeholder": "JSON|@FILE"
+      }
+    ],
+    "flags": [
+      {
+        "name": "datasources",
+        "flag": "--datasources",
+        "where": "body",
+        "required": false,
+        "kind": "text",
+        "list": true,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "allowed_domains",
+        "flag": "--allowed-domains",
+        "where": "body",
+        "required": false,
+        "kind": "text",
+        "list": true,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "blocked_domains",
+        "flag": "--blocked-domains",
+        "where": "body",
+        "required": false,
+        "kind": "text",
+        "list": true,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "published_from",
+        "flag": "--published-from",
+        "where": "body",
+        "required": false,
+        "kind": "text",
+        "list": false,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "published_until",
+        "flag": "--published-until",
+        "where": "body",
+        "required": false,
+        "kind": "text",
+        "list": false,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "published_within_days",
+        "flag": "--published-within-days",
+        "where": "body",
+        "required": false,
+        "kind": "integer",
+        "list": false,
+        "placeholder": "INTEGER"
+      },
+      {
+        "name": "undated",
+        "flag": "--undated",
+        "where": "body",
+        "required": false,
+        "kind": "enum",
+        "list": false,
+        "placeholder": "shown|hidden"
+      },
+      {
+        "name": "languages",
+        "flag": "--languages",
+        "where": "body",
+        "required": false,
+        "kind": "text",
+        "list": true,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "media_types",
+        "flag": "--media-types",
+        "where": "body",
+        "required": false,
+        "kind": "text",
+        "list": true,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "safe_search",
+        "flag": "--safe-search",
+        "where": "body",
+        "required": false,
+        "kind": "enum",
+        "list": false,
+        "placeholder": "off|moderate|strict"
+      },
+      {
+        "name": "source_kinds",
+        "flag": "--source-kinds",
+        "where": "body",
+        "required": false,
+        "kind": "text",
+        "list": true,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "source_independence",
+        "flag": "--source-independence",
+        "where": "body",
+        "required": false,
+        "kind": "enum",
+        "list": false,
+        "placeholder": "independent|self"
+      },
+      {
+        "name": "as_of_date",
+        "flag": "--as-of-date",
+        "where": "body",
+        "required": false,
+        "kind": "text",
+        "list": false,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "max_per_datasource",
+        "flag": "--max-per-datasource",
+        "where": "body",
+        "required": false,
+        "kind": "integer",
+        "list": false,
+        "placeholder": "INTEGER"
+      },
+      {
+        "name": "ranking_instructions",
+        "flag": "--ranking-instructions",
+        "where": "body",
+        "required": false,
+        "kind": "text",
+        "list": false,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "ranking_priorities",
+        "flag": "--ranking-priorities",
+        "where": "body",
+        "required": false,
+        "kind": "enum",
+        "list": true,
+        "placeholder": "official|independent|primary|reviewed"
+      },
+      {
+        "name": "ranking_order",
+        "flag": "--ranking-order",
+        "where": "body",
+        "required": false,
+        "kind": "enum",
+        "list": false,
+        "placeholder": "relevance|newest|oldest"
+      },
+      {
+        "name": "ranking_preferred_domains",
+        "flag": "--ranking-preferred-domains",
+        "where": "body",
+        "required": false,
+        "kind": "text",
+        "list": true,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "ranking_max_per_domain",
+        "flag": "--ranking-max-per-domain",
+        "where": "body",
+        "required": false,
+        "kind": "integer",
+        "list": false,
+        "placeholder": "INTEGER"
+      },
+      {
+        "name": "max_candidates",
+        "flag": "--max-candidates",
+        "where": "body",
+        "required": false,
+        "kind": "integer",
+        "list": false,
+        "placeholder": "INTEGER"
+      },
+      {
+        "name": "max_excerpt_characters",
+        "flag": "--max-excerpt-characters",
+        "where": "body",
+        "required": false,
+        "kind": "integer",
+        "list": false,
+        "placeholder": "INTEGER"
+      },
+      {
+        "name": "max_total_characters",
+        "flag": "--max-total-characters",
+        "where": "body",
+        "required": false,
+        "kind": "integer",
+        "list": false,
+        "placeholder": "INTEGER"
+      },
+      {
+        "name": "contents",
+        "flag": "--contents",
+        "where": "body",
+        "required": false,
+        "kind": "json",
+        "list": false,
+        "placeholder": "JSON|@FILE"
+      },
+      {
+        "name": "view",
+        "flag": "--view",
+        "where": "body",
+        "required": false,
+        "kind": "enum",
+        "list": false,
+        "placeholder": "full|compact"
+      },
+      {
+        "name": "wait_seconds",
+        "flag": "--wait-seconds",
+        "where": "body",
+        "required": false,
+        "kind": "number",
+        "list": false,
+        "placeholder": "NUMBER"
+      },
+      {
+        "name": "max_cost",
+        "flag": "--max-cost",
+        "where": "body",
+        "required": false,
+        "kind": "money",
+        "list": false,
+        "placeholder": "\"AMOUNT CURRENCY\""
+      },
+      {
+        "name": "deterministic_only",
+        "flag": "--deterministic-only",
+        "where": "body",
+        "required": false,
+        "kind": "boolean",
+        "list": false,
+        "placeholder": "true|false"
+      },
+      {
+        "name": "pinned_version",
+        "flag": "--pinned-version",
+        "where": "body",
+        "required": false,
+        "kind": "text",
+        "list": false,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "run_id",
+        "flag": "--run-id",
+        "where": "body",
+        "required": false,
+        "kind": "text",
+        "list": false,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "record_form",
+        "flag": "--record-form",
+        "where": "body",
+        "required": false,
+        "kind": "text",
+        "list": false,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "metadata",
+        "flag": "--metadata",
+        "where": "body",
+        "required": false,
+        "kind": "map",
+        "list": true,
+        "placeholder": "KEY=VALUE"
+      },
+      {
+        "name": "max_source_price",
+        "flag": "--max-source-price",
+        "where": "body",
+        "required": false,
+        "kind": "money",
+        "list": false,
+        "placeholder": "\"AMOUNT CURRENCY\""
+      },
+      {
+        "name": "retention",
+        "flag": "--retention",
+        "where": "body",
+        "required": false,
+        "kind": "enum",
+        "list": false,
+        "placeholder": "hold|none"
+      }
+    ]
+  },
+  {
+    "name": "get-search",
+    "operation": "get_search",
+    "method": "GET",
+    "path": "/v1/search/{search_id}",
+    "keyed": false,
+    "ends": "outcome",
+    "args": [
+      {
+        "name": "search_id",
+        "flag": "--search-id",
+        "where": "path",
+        "required": true,
+        "kind": "text",
+        "list": false,
+        "placeholder": "TEXT"
+      }
+    ],
+    "flags": [
+      {
+        "name": "view",
+        "flag": "--view",
+        "where": "query",
+        "required": false,
+        "kind": "enum",
+        "list": false,
+        "placeholder": "full|compact"
+      },
+      {
+        "name": "page_size",
+        "flag": "--page-size",
+        "where": "query",
+        "required": false,
+        "kind": "integer",
+        "list": false,
+        "placeholder": "INTEGER"
+      },
+      {
+        "name": "page_token",
+        "flag": "--page-token",
+        "where": "query",
+        "required": false,
+        "kind": "text",
+        "list": false,
+        "placeholder": "TEXT"
+      }
+    ]
+  },
+  {
+    "name": "list-datasources",
+    "operation": "list_datasources",
+    "method": "GET",
+    "path": "/v1/datasources",
+    "keyed": false,
+    "ends": "plain",
+    "args": [],
+    "flags": [
+      {
+        "name": "group",
+        "flag": "--group",
+        "where": "query",
+        "required": false,
+        "kind": "text",
+        "list": false,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "country",
+        "flag": "--country",
+        "where": "query",
+        "required": false,
+        "kind": "text",
+        "list": false,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "language",
+        "flag": "--language",
+        "where": "query",
+        "required": false,
+        "kind": "text",
+        "list": false,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "access",
+        "flag": "--access",
+        "where": "query",
+        "required": false,
+        "kind": "text",
+        "list": false,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "page_size",
+        "flag": "--page-size",
+        "where": "query",
+        "required": false,
+        "kind": "integer",
+        "list": false,
+        "placeholder": "INTEGER"
+      },
+      {
+        "name": "page_token",
+        "flag": "--page-token",
+        "where": "query",
+        "required": false,
+        "kind": "text",
+        "list": false,
+        "placeholder": "TEXT"
+      }
+    ]
+  },
+  {
+    "name": "get-datasource",
+    "operation": "get_datasource",
+    "method": "GET",
+    "path": "/v1/datasources/{datasource_id}",
+    "keyed": false,
+    "ends": "plain",
+    "args": [
+      {
+        "name": "datasource_id",
+        "flag": "--datasource-id",
+        "where": "path",
+        "required": true,
+        "kind": "text",
+        "list": false,
+        "placeholder": "TEXT"
+      }
+    ],
+    "flags": []
+  },
+  {
+    "name": "fetch-contents",
+    "operation": "fetch_contents",
+    "method": "POST",
+    "path": "/v1/contents",
+    "keyed": true,
+    "ends": "outcome",
+    "args": [
+      {
+        "name": "url",
+        "flag": "--url",
+        "where": "body",
+        "required": true,
+        "kind": "text",
+        "list": false,
+        "placeholder": "TEXT"
+      }
+    ],
+    "flags": [
+      {
+        "name": "max_characters",
+        "flag": "--max-characters",
+        "where": "body",
+        "required": false,
+        "kind": "integer",
+        "list": false,
+        "placeholder": "INTEGER"
+      },
+      {
+        "name": "scope",
+        "flag": "--scope",
+        "where": "body",
+        "required": false,
+        "kind": "enum",
+        "list": false,
+        "placeholder": "main|whole_page"
+      },
+      {
+        "name": "formats",
+        "flag": "--formats",
+        "where": "body",
+        "required": false,
+        "kind": "text",
+        "list": true,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "block_kinds",
+        "flag": "--block-kinds",
+        "where": "body",
+        "required": false,
+        "kind": "text",
+        "list": true,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "highlights",
+        "flag": "--highlights",
+        "where": "body",
+        "required": false,
+        "kind": "text",
+        "list": true,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "json_schema",
+        "flag": "--json-schema",
+        "where": "body",
+        "required": false,
+        "kind": "json",
+        "list": false,
+        "placeholder": "JSON|@FILE"
+      },
+      {
+        "name": "summary",
+        "flag": "--summary",
+        "where": "body",
+        "required": false,
+        "kind": "boolean",
+        "list": false,
+        "placeholder": "true|false"
+      },
+      {
+        "name": "deterministic_only",
+        "flag": "--deterministic-only",
+        "where": "body",
+        "required": false,
+        "kind": "boolean",
+        "list": false,
+        "placeholder": "true|false"
+      },
+      {
+        "name": "baseline_fingerprint",
+        "flag": "--baseline-fingerprint",
+        "where": "body",
+        "required": false,
+        "kind": "text",
+        "list": false,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "as_of_date",
+        "flag": "--as-of-date",
+        "where": "body",
+        "required": false,
+        "kind": "text",
+        "list": false,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "subject_country",
+        "flag": "--subject-country",
+        "where": "body",
+        "required": false,
+        "kind": "text",
+        "list": false,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "subject_language",
+        "flag": "--subject-language",
+        "where": "body",
+        "required": false,
+        "kind": "text",
+        "list": false,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "recognition_languages",
+        "flag": "--recognition-languages",
+        "where": "body",
+        "required": false,
+        "kind": "text",
+        "list": true,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "wait_seconds",
+        "flag": "--wait-seconds",
+        "where": "body",
+        "required": false,
+        "kind": "number",
+        "list": false,
+        "placeholder": "NUMBER"
+      },
+      {
+        "name": "max_cost",
+        "flag": "--max-cost",
+        "where": "body",
+        "required": false,
+        "kind": "money",
+        "list": false,
+        "placeholder": "\"AMOUNT CURRENCY\""
+      },
+      {
+        "name": "max_source_price",
+        "flag": "--max-source-price",
+        "where": "body",
+        "required": false,
+        "kind": "money",
+        "list": false,
+        "placeholder": "\"AMOUNT CURRENCY\""
+      },
+      {
+        "name": "retention",
+        "flag": "--retention",
+        "where": "body",
+        "required": false,
+        "kind": "enum",
+        "list": false,
+        "placeholder": "hold|none"
+      },
+      {
+        "name": "pinned_version",
+        "flag": "--pinned-version",
+        "where": "body",
+        "required": false,
+        "kind": "text",
+        "list": false,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "run_id",
+        "flag": "--run-id",
+        "where": "body",
+        "required": false,
+        "kind": "text",
+        "list": false,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "metadata",
+        "flag": "--metadata",
+        "where": "body",
+        "required": false,
+        "kind": "map",
+        "list": true,
+        "placeholder": "KEY=VALUE"
+      }
+    ]
+  },
+  {
+    "name": "fetch-contents-batch",
+    "operation": "fetch_contents_batch",
+    "method": "POST",
+    "path": "/v1/contents:batch",
+    "keyed": true,
+    "ends": "batch",
+    "args": [
+      {
+        "name": "items",
+        "flag": "--items",
+        "where": "body",
+        "required": true,
+        "kind": "json",
+        "list": false,
+        "placeholder": "JSON|@FILE"
+      }
+    ],
+    "flags": [
+      {
+        "name": "max_characters",
+        "flag": "--max-characters",
+        "where": "body",
+        "required": false,
+        "kind": "integer",
+        "list": false,
+        "placeholder": "INTEGER"
+      },
+      {
+        "name": "max_total_characters",
+        "flag": "--max-total-characters",
+        "where": "body",
+        "required": false,
+        "kind": "integer",
+        "list": false,
+        "placeholder": "INTEGER"
+      },
+      {
+        "name": "wait_seconds",
+        "flag": "--wait-seconds",
+        "where": "body",
+        "required": false,
+        "kind": "number",
+        "list": false,
+        "placeholder": "NUMBER"
+      },
+      {
+        "name": "max_cost",
+        "flag": "--max-cost",
+        "where": "body",
+        "required": false,
+        "kind": "money",
+        "list": false,
+        "placeholder": "\"AMOUNT CURRENCY\""
+      },
+      {
+        "name": "scope",
+        "flag": "--scope",
+        "where": "body",
+        "required": false,
+        "kind": "enum",
+        "list": false,
+        "placeholder": "main|whole_page"
+      },
+      {
+        "name": "formats",
+        "flag": "--formats",
+        "where": "body",
+        "required": false,
+        "kind": "text",
+        "list": true,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "block_kinds",
+        "flag": "--block-kinds",
+        "where": "body",
+        "required": false,
+        "kind": "text",
+        "list": true,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "json_schema",
+        "flag": "--json-schema",
+        "where": "body",
+        "required": false,
+        "kind": "json",
+        "list": false,
+        "placeholder": "JSON|@FILE"
+      },
+      {
+        "name": "summary",
+        "flag": "--summary",
+        "where": "body",
+        "required": false,
+        "kind": "boolean",
+        "list": false,
+        "placeholder": "true|false"
+      },
+      {
+        "name": "deterministic_only",
+        "flag": "--deterministic-only",
+        "where": "body",
+        "required": false,
+        "kind": "boolean",
+        "list": false,
+        "placeholder": "true|false"
+      },
+      {
+        "name": "as_of_date",
+        "flag": "--as-of-date",
+        "where": "body",
+        "required": false,
+        "kind": "text",
+        "list": false,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "subject_country",
+        "flag": "--subject-country",
+        "where": "body",
+        "required": false,
+        "kind": "text",
+        "list": false,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "subject_language",
+        "flag": "--subject-language",
+        "where": "body",
+        "required": false,
+        "kind": "text",
+        "list": false,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "recognition_languages",
+        "flag": "--recognition-languages",
+        "where": "body",
+        "required": false,
+        "kind": "text",
+        "list": true,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "max_source_price",
+        "flag": "--max-source-price",
+        "where": "body",
+        "required": false,
+        "kind": "money",
+        "list": false,
+        "placeholder": "\"AMOUNT CURRENCY\""
+      },
+      {
+        "name": "retention",
+        "flag": "--retention",
+        "where": "body",
+        "required": false,
+        "kind": "enum",
+        "list": false,
+        "placeholder": "hold|none"
+      },
+      {
+        "name": "pinned_version",
+        "flag": "--pinned-version",
+        "where": "body",
+        "required": false,
+        "kind": "text",
+        "list": false,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "run_id",
+        "flag": "--run-id",
+        "where": "body",
+        "required": false,
+        "kind": "text",
+        "list": false,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "metadata",
+        "flag": "--metadata",
+        "where": "body",
+        "required": false,
+        "kind": "map",
+        "list": true,
+        "placeholder": "KEY=VALUE"
+      }
+    ]
+  },
+  {
+    "name": "upload-contents",
+    "operation": "upload_contents",
+    "method": "POST",
+    "path": "/v1/contents:upload",
+    "keyed": true,
+    "ends": "upload",
+    "args": [
+      {
+        "name": "document",
+        "flag": "--document",
+        "where": "form",
+        "required": false,
+        "kind": "file",
+        "list": false,
+        "placeholder": "FILE"
+      }
+    ],
+    "flags": [
+      {
+        "name": "url",
+        "flag": "--url",
+        "where": "form",
+        "required": false,
+        "kind": "text",
+        "list": false,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "captured_url",
+        "flag": "--captured-url",
+        "where": "form",
+        "required": false,
+        "kind": "text",
+        "list": false,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "captured_at",
+        "flag": "--captured-at",
+        "where": "form",
+        "required": false,
+        "kind": "text",
+        "list": false,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "baseline_fingerprint",
+        "flag": "--baseline-fingerprint",
+        "where": "form",
+        "required": false,
+        "kind": "text",
+        "list": false,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "max_characters",
+        "flag": "--max-characters",
+        "where": "form",
+        "required": false,
+        "kind": "integer",
+        "list": false,
+        "placeholder": "INTEGER"
+      },
+      {
+        "name": "formats",
+        "flag": "--formats",
+        "where": "form",
+        "required": false,
+        "kind": "text",
+        "list": true,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "block_kinds",
+        "flag": "--block-kinds",
+        "where": "form",
+        "required": false,
+        "kind": "text",
+        "list": true,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "highlights",
+        "flag": "--highlights",
+        "where": "form",
+        "required": false,
+        "kind": "text",
+        "list": true,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "json_schema",
+        "flag": "--json-schema",
+        "where": "form",
+        "required": false,
+        "kind": "json",
+        "list": false,
+        "placeholder": "JSON|@FILE"
+      },
+      {
+        "name": "summary",
+        "flag": "--summary",
+        "where": "form",
+        "required": false,
+        "kind": "boolean",
+        "list": false,
+        "placeholder": "true|false"
+      },
+      {
+        "name": "deterministic_only",
+        "flag": "--deterministic-only",
+        "where": "form",
+        "required": false,
+        "kind": "boolean",
+        "list": false,
+        "placeholder": "true|false"
+      },
+      {
+        "name": "recognition_languages",
+        "flag": "--recognition-languages",
+        "where": "form",
+        "required": false,
+        "kind": "text",
+        "list": true,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "wait_seconds",
+        "flag": "--wait-seconds",
+        "where": "form",
+        "required": false,
+        "kind": "number",
+        "list": false,
+        "placeholder": "NUMBER"
+      },
+      {
+        "name": "max_cost",
+        "flag": "--max-cost",
+        "where": "form",
+        "required": false,
+        "kind": "money",
+        "list": false,
+        "placeholder": "\"AMOUNT CURRENCY\""
+      },
+      {
+        "name": "max_source_price",
+        "flag": "--max-source-price",
+        "where": "form",
+        "required": false,
+        "kind": "money",
+        "list": false,
+        "placeholder": "\"AMOUNT CURRENCY\""
+      },
+      {
+        "name": "retention",
+        "flag": "--retention",
+        "where": "form",
+        "required": false,
+        "kind": "enum",
+        "list": false,
+        "placeholder": "hold|none"
+      },
+      {
+        "name": "pinned_version",
+        "flag": "--pinned-version",
+        "where": "form",
+        "required": false,
+        "kind": "text",
+        "list": false,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "run_id",
+        "flag": "--run-id",
+        "where": "form",
+        "required": false,
+        "kind": "text",
+        "list": false,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "metadata",
+        "flag": "--metadata",
+        "where": "form",
+        "required": false,
+        "kind": "map",
+        "list": true,
+        "placeholder": "KEY=VALUE"
+      }
+    ]
+  },
+  {
+    "name": "get-job",
+    "operation": "get_job",
+    "method": "GET",
+    "path": "/v1/jobs/{job_id}",
+    "keyed": false,
+    "ends": "job",
+    "args": [
+      {
+        "name": "job_id",
+        "flag": "--job-id",
+        "where": "path",
+        "required": true,
+        "kind": "text",
+        "list": false,
+        "placeholder": "TEXT"
+      }
+    ],
+    "flags": [
+      {
+        "name": "wait_seconds",
+        "flag": "--wait-seconds",
+        "where": "query",
+        "required": false,
+        "kind": "number",
+        "list": false,
+        "placeholder": "NUMBER"
+      }
+    ]
+  },
+  {
+    "name": "list-jobs",
+    "operation": "list_jobs",
+    "method": "GET",
+    "path": "/v1/jobs",
+    "keyed": false,
+    "ends": "plain",
+    "args": [],
+    "flags": [
+      {
+        "name": "state",
+        "flag": "--state",
+        "where": "query",
+        "required": false,
+        "kind": "text",
+        "list": false,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "kind",
+        "flag": "--kind",
+        "where": "query",
+        "required": false,
+        "kind": "text",
+        "list": false,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "page_size",
+        "flag": "--page-size",
+        "where": "query",
+        "required": false,
+        "kind": "integer",
+        "list": false,
+        "placeholder": "INTEGER"
+      },
+      {
+        "name": "page_token",
+        "flag": "--page-token",
+        "where": "query",
+        "required": false,
+        "kind": "text",
+        "list": false,
+        "placeholder": "TEXT"
+      }
+    ]
+  },
+  {
+    "name": "cancel-job",
+    "operation": "cancel_job",
+    "method": "POST",
+    "path": "/v1/jobs/{job_id}:cancel",
+    "keyed": false,
+    "ends": "job",
+    "args": [
+      {
+        "name": "job_id",
+        "flag": "--job-id",
+        "where": "path",
+        "required": true,
+        "kind": "text",
+        "list": false,
+        "placeholder": "TEXT"
+      }
+    ],
+    "flags": []
+  },
+  {
+    "name": "get-contents",
+    "operation": "get_contents",
+    "method": "GET",
+    "path": "/v1/contents/{contents_id}",
+    "keyed": false,
+    "ends": "outcome",
+    "args": [
+      {
+        "name": "contents_id",
+        "flag": "--contents-id",
+        "where": "path",
+        "required": true,
+        "kind": "text",
+        "list": false,
+        "placeholder": "TEXT"
+      }
+    ],
+    "flags": [
+      {
+        "name": "max_characters",
+        "flag": "--max-characters",
+        "where": "query",
+        "required": false,
+        "kind": "integer",
+        "list": false,
+        "placeholder": "INTEGER"
+      },
+      {
+        "name": "scope",
+        "flag": "--scope",
+        "where": "query",
+        "required": false,
+        "kind": "enum",
+        "list": false,
+        "placeholder": "main|whole_page"
+      },
+      {
+        "name": "formats",
+        "flag": "--formats",
+        "where": "query",
+        "required": false,
+        "kind": "text",
+        "list": true,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "block_kinds",
+        "flag": "--block-kinds",
+        "where": "query",
+        "required": false,
+        "kind": "text",
+        "list": true,
+        "placeholder": "TEXT"
+      }
+    ]
+  },
+  {
+    "name": "get-section",
+    "operation": "get_section",
+    "method": "GET",
+    "path": "/v1/contents/{contents_id}/sections/{section_id}",
+    "keyed": false,
+    "ends": "plain",
+    "args": [
+      {
+        "name": "contents_id",
+        "flag": "--contents-id",
+        "where": "path",
+        "required": true,
+        "kind": "text",
+        "list": false,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "section_id",
+        "flag": "--section-id",
+        "where": "path",
+        "required": true,
+        "kind": "text",
+        "list": false,
+        "placeholder": "TEXT"
+      }
+    ],
+    "flags": [
+      {
+        "name": "max_characters",
+        "flag": "--max-characters",
+        "where": "query",
+        "required": false,
+        "kind": "integer",
+        "list": false,
+        "placeholder": "INTEGER"
+      },
+      {
+        "name": "scope",
+        "flag": "--scope",
+        "where": "query",
+        "required": false,
+        "kind": "enum",
+        "list": false,
+        "placeholder": "main|whole_page"
+      },
+      {
+        "name": "formats",
+        "flag": "--formats",
+        "where": "query",
+        "required": false,
+        "kind": "text",
+        "list": true,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "block_kinds",
+        "flag": "--block-kinds",
+        "where": "query",
+        "required": false,
+        "kind": "text",
+        "list": true,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "page_token",
+        "flag": "--page-token",
+        "where": "query",
+        "required": false,
+        "kind": "text",
+        "list": false,
+        "placeholder": "TEXT"
+      }
+    ]
+  },
+  {
+    "name": "list-blocks",
+    "operation": "list_blocks",
+    "method": "GET",
+    "path": "/v1/contents/{contents_id}/blocks",
+    "keyed": false,
+    "ends": "plain",
+    "args": [
+      {
+        "name": "contents_id",
+        "flag": "--contents-id",
+        "where": "path",
+        "required": true,
+        "kind": "text",
+        "list": false,
+        "placeholder": "TEXT"
+      }
+    ],
+    "flags": [
+      {
+        "name": "block_kinds",
+        "flag": "--block-kinds",
+        "where": "query",
+        "required": false,
+        "kind": "text",
+        "list": true,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "section_id",
+        "flag": "--section-id",
+        "where": "query",
+        "required": false,
+        "kind": "text",
+        "list": false,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "page_number",
+        "flag": "--page-number",
+        "where": "query",
+        "required": false,
+        "kind": "integer",
+        "list": false,
+        "placeholder": "INTEGER"
+      },
+      {
+        "name": "block_ids",
+        "flag": "--block-ids",
+        "where": "query",
+        "required": false,
+        "kind": "text",
+        "list": true,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "start_block_id",
+        "flag": "--start-block-id",
+        "where": "query",
+        "required": false,
+        "kind": "text",
+        "list": false,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "scope",
+        "flag": "--scope",
+        "where": "query",
+        "required": false,
+        "kind": "enum",
+        "list": false,
+        "placeholder": "main|whole_page"
+      },
+      {
+        "name": "max_characters",
+        "flag": "--max-characters",
+        "where": "query",
+        "required": false,
+        "kind": "integer",
+        "list": false,
+        "placeholder": "INTEGER"
+      },
+      {
+        "name": "page_size",
+        "flag": "--page-size",
+        "where": "query",
+        "required": false,
+        "kind": "integer",
+        "list": false,
+        "placeholder": "INTEGER"
+      },
+      {
+        "name": "page_token",
+        "flag": "--page-token",
+        "where": "query",
+        "required": false,
+        "kind": "text",
+        "list": false,
+        "placeholder": "TEXT"
+      }
+    ]
+  },
+  {
+    "name": "list-links",
+    "operation": "list_links",
+    "method": "GET",
+    "path": "/v1/contents/{contents_id}/links",
+    "keyed": false,
+    "ends": "plain",
+    "args": [
+      {
+        "name": "contents_id",
+        "flag": "--contents-id",
+        "where": "path",
+        "required": true,
+        "kind": "text",
+        "list": false,
+        "placeholder": "TEXT"
+      }
+    ],
+    "flags": [
+      {
+        "name": "link_kinds",
+        "flag": "--link-kinds",
+        "where": "query",
+        "required": false,
+        "kind": "text",
+        "list": true,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "external",
+        "flag": "--external",
+        "where": "query",
+        "required": false,
+        "kind": "boolean",
+        "list": false,
+        "placeholder": "true|false"
+      },
+      {
+        "name": "section_id",
+        "flag": "--section-id",
+        "where": "query",
+        "required": false,
+        "kind": "text",
+        "list": false,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "scope",
+        "flag": "--scope",
+        "where": "query",
+        "required": false,
+        "kind": "enum",
+        "list": false,
+        "placeholder": "main|whole_page"
+      },
+      {
+        "name": "page_size",
+        "flag": "--page-size",
+        "where": "query",
+        "required": false,
+        "kind": "integer",
+        "list": false,
+        "placeholder": "INTEGER"
+      },
+      {
+        "name": "page_token",
+        "flag": "--page-token",
+        "where": "query",
+        "required": false,
+        "kind": "text",
+        "list": false,
+        "placeholder": "TEXT"
+      }
+    ]
+  },
+  {
+    "name": "list-contents",
+    "operation": "list_contents",
+    "method": "GET",
+    "path": "/v1/contents",
+    "keyed": false,
+    "ends": "plain",
+    "args": [],
+    "flags": [
+      {
+        "name": "url",
+        "flag": "--url",
+        "where": "query",
+        "required": false,
+        "kind": "text",
+        "list": false,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "carrier",
+        "flag": "--carrier",
+        "where": "query",
+        "required": false,
+        "kind": "text",
+        "list": false,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "run_id",
+        "flag": "--run-id",
+        "where": "query",
+        "required": false,
+        "kind": "text",
+        "list": false,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "page_size",
+        "flag": "--page-size",
+        "where": "query",
+        "required": false,
+        "kind": "integer",
+        "list": false,
+        "placeholder": "INTEGER"
+      },
+      {
+        "name": "page_token",
+        "flag": "--page-token",
+        "where": "query",
+        "required": false,
+        "kind": "text",
+        "list": false,
+        "placeholder": "TEXT"
+      }
+    ]
+  },
+  {
+    "name": "delete-contents",
+    "operation": "delete_contents",
+    "method": "DELETE",
+    "path": "/v1/contents/{contents_id}",
+    "keyed": false,
+    "ends": "plain",
+    "args": [
+      {
+        "name": "contents_id",
+        "flag": "--contents-id",
+        "where": "path",
+        "required": true,
+        "kind": "text",
+        "list": false,
+        "placeholder": "TEXT"
+      }
+    ],
+    "flags": []
+  },
+  {
+    "name": "highlight-contents",
+    "operation": "highlight_contents",
+    "method": "POST",
+    "path": "/v1/contents/{contents_id}:highlight",
+    "keyed": true,
+    "ends": "plain",
+    "args": [
+      {
+        "name": "contents_id",
+        "flag": "--contents-id",
+        "where": "path",
+        "required": true,
+        "kind": "text",
+        "list": false,
+        "placeholder": "TEXT"
+      }
+    ],
+    "flags": [
+      {
+        "name": "highlights",
+        "flag": "--highlights",
+        "where": "body",
+        "required": true,
+        "kind": "text",
+        "list": true,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "max_characters",
+        "flag": "--max-characters",
+        "where": "body",
+        "required": false,
+        "kind": "integer",
+        "list": false,
+        "placeholder": "INTEGER"
+      },
+      {
+        "name": "scope",
+        "flag": "--scope",
+        "where": "body",
+        "required": false,
+        "kind": "enum",
+        "list": false,
+        "placeholder": "main|whole_page"
+      },
+      {
+        "name": "formats",
+        "flag": "--formats",
+        "where": "body",
+        "required": false,
+        "kind": "text",
+        "list": true,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "block_kinds",
+        "flag": "--block-kinds",
+        "where": "body",
+        "required": false,
+        "kind": "text",
+        "list": true,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "deterministic_only",
+        "flag": "--deterministic-only",
+        "where": "body",
+        "required": false,
+        "kind": "boolean",
+        "list": false,
+        "placeholder": "true|false"
+      }
+    ]
+  },
+  {
+    "name": "fill-schema",
+    "operation": "fill_schema",
+    "method": "POST",
+    "path": "/v1/contents/{contents_id}:fill",
+    "keyed": true,
+    "ends": "plain",
+    "args": [
+      {
+        "name": "contents_id",
+        "flag": "--contents-id",
+        "where": "path",
+        "required": true,
+        "kind": "text",
+        "list": false,
+        "placeholder": "TEXT"
+      }
+    ],
+    "flags": [
+      {
+        "name": "json_schema",
+        "flag": "--json-schema",
+        "where": "body",
+        "required": true,
+        "kind": "json",
+        "list": false,
+        "placeholder": "JSON|@FILE"
+      },
+      {
+        "name": "block_kinds",
+        "flag": "--block-kinds",
+        "where": "body",
+        "required": false,
+        "kind": "text",
+        "list": true,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "scope",
+        "flag": "--scope",
+        "where": "body",
+        "required": false,
+        "kind": "enum",
+        "list": false,
+        "placeholder": "main|whole_page"
+      }
+    ]
+  },
+  {
+    "name": "summarize-contents",
+    "operation": "summarize_contents",
+    "method": "POST",
+    "path": "/v1/contents/{contents_id}:summarize",
+    "keyed": true,
+    "ends": "plain",
+    "args": [
+      {
+        "name": "contents_id",
+        "flag": "--contents-id",
+        "where": "path",
+        "required": true,
+        "kind": "text",
+        "list": false,
+        "placeholder": "TEXT"
+      }
+    ],
+    "flags": [
+      {
+        "name": "block_kinds",
+        "flag": "--block-kinds",
+        "where": "body",
+        "required": false,
+        "kind": "text",
+        "list": true,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "scope",
+        "flag": "--scope",
+        "where": "body",
+        "required": false,
+        "kind": "enum",
+        "list": false,
+        "placeholder": "main|whole_page"
+      }
+    ]
+  },
+  {
+    "name": "compare-contents",
+    "operation": "compare_contents",
+    "method": "POST",
+    "path": "/v1/contents/{contents_id}:compare",
+    "keyed": false,
+    "ends": "plain",
+    "args": [
+      {
+        "name": "contents_id",
+        "flag": "--contents-id",
+        "where": "path",
+        "required": true,
+        "kind": "text",
+        "list": false,
+        "placeholder": "TEXT"
+      }
+    ],
+    "flags": [
+      {
+        "name": "baseline_contents_id",
+        "flag": "--baseline-contents-id",
+        "where": "body",
+        "required": false,
+        "kind": "text",
+        "list": false,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "baseline_markdown",
+        "flag": "--baseline-markdown",
+        "where": "body",
+        "required": false,
+        "kind": "text_file",
+        "list": false,
+        "placeholder": "@FILE"
+      },
+      {
+        "name": "baseline_fingerprint",
+        "flag": "--baseline-fingerprint",
+        "where": "body",
+        "required": false,
+        "kind": "text",
+        "list": false,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "baseline_version",
+        "flag": "--baseline-version",
+        "where": "body",
+        "required": false,
+        "kind": "text",
+        "list": false,
+        "placeholder": "TEXT"
+      },
+      {
+        "name": "baseline_scope",
+        "flag": "--baseline-scope",
+        "where": "body",
+        "required": false,
+        "kind": "enum",
+        "list": false,
+        "placeholder": "main|whole_page"
+      },
+      {
+        "name": "page_size",
+        "flag": "--page-size",
+        "where": "body",
+        "required": false,
+        "kind": "integer",
+        "list": false,
+        "placeholder": "INTEGER"
+      },
+      {
+        "name": "page_token",
+        "flag": "--page-token",
+        "where": "body",
+        "required": false,
+        "kind": "text",
+        "list": false,
+        "placeholder": "TEXT"
+      }
+    ]
+  },
+  {
+    "name": "get-limits",
+    "operation": "get_limits",
+    "method": "GET",
+    "path": "/v1/limits",
+    "keyed": false,
+    "ends": "plain",
+    "args": [],
+    "flags": []
+  }
+]

@@ -1,0 +1,2 @@
+# One form of line ending on every system, so that a text compared letter for letter is the same text.
+* text=auto eol=lf

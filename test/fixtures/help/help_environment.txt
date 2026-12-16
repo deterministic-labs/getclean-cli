@@ -1,0 +1,7 @@
+The environment
+
+  GETCLEAN_API_KEY      An API key from https://app.getclean.ai. If it is set, each command uses it, and not a stored sign in.
+  GETCLEAN_BASE_URL     Another address of the API, for a test server. If it is left out: https://api.getclean.ai. A stored sign in is sent only to the address it was made for.
+  GETCLEAN_AUTH_ISSUER  Another sign in server, for a local test stack. If it is left out: https://auth.deterministiclabs.ai/realms/labs.
+  XDG_CONFIG_HOME       A sign in is stored in the folder getclean under it. If it is left out: ~/.config.
+  XDG_STATE_HOME        The key of a charged call is stored in the folder getclean under it until the response has arrived, so that the same command, run again, is charged once. If it is left out: ~/.local/state.
